@@ -11,7 +11,7 @@ import SwiftUI
 struct PLANTApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Fpage()
         }
     }
 }
