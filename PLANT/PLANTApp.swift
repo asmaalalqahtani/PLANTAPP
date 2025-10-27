@@ -8,10 +8,18 @@
 import SwiftUI
 
 @main
-struct PLANTApp: App {
+struct plants__App: App {
+    @StateObject private var store = PlantStore()
     var body: some Scene {
         WindowGroup {
-            Fpage()
+            NavigationStack {
+                Fpage()
+            }
+            .environmentObject(store)
+            .task {
+                NotificationManager.shared.requestAuthorization()
+            }
         }
     }
 }
+

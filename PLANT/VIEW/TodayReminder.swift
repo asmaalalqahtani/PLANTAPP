@@ -92,7 +92,7 @@ struct TodayReminder: View {
             .padding()
             .accessibilityLabel("Add plant")
         }
-
+    
         // MARK: - ADD SHEET
         .sheet(isPresented: $showAddSheet) {
             ReminderSheet(
@@ -134,7 +134,7 @@ struct TodayReminder: View {
                 }
             )
         }
-        // Keep daily state correct when returning to foreground (optional)
+        // Keep daily state correct when returning to foreground 
         .onAppear { store.refreshDailyState() }
     }
     // MARK: - Helpers (draft management)

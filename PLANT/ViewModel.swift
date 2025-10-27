@@ -77,20 +77,11 @@ final class PlantStore: ObservableObject {
         !plants.isEmpty && completedCount == plants.count
     }
 
-    // MARK: - notifications
 
-    func scheduleNotifications(for plant: Plant) {
-        // Example plan (implement later):
-        // 1) cancelNotifications(for:) to avoid duplicates
-        // 2) compute next trigger date using plant.wateringDays.intervalDays
-        // 3) schedule repeating notification with that cadence
-    }
-    func cancelNotifications(for plantID: UUID) {
-        // Implement with UNUserNotificationCenter later.
-    }
+  
 
     // MARK: - Simple Persistence (JSON on disk)
-    // Keeps things beginner-friendly and avoids external deps.
+   
 
     private var saveURL: URL {
         let fm = FileManager.default
@@ -106,7 +97,7 @@ final class PlantStore: ObservableObject {
             let decoded = try JSONDecoder().decode([Plant].self, from: data)
             self.plants = decoded
         } catch {
-            // If loading fails, start clean (don’t crash the app).
+           
             self.plants = []
         }
     }
@@ -116,7 +107,7 @@ final class PlantStore: ObservableObject {
             let data = try JSONEncoder().encode(plants)
             try data.write(to: saveURL, options: .atomic)
         } catch {
-            // Silently ignore save errors for now (keep it simple).
+           
         }
     }
 }
